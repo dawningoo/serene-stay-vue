@@ -80,14 +80,14 @@ function handleSubmit() {
 
     <div v-else-if="!room" class="room-detail__status">
       <p>找不到這間房型</p>
-      <RouterLink to="/#rooms">回到房型列表</RouterLink>
+      <RouterLink to="/rooms">回到房型列表</RouterLink>
     </div>
 
     <template v-else>
       <nav class="room-detail__breadcrumb" aria-label="麵包屑">
         <ol>
           <li><RouterLink to="/">首頁</RouterLink></li>
-          <li><RouterLink to="/#rooms">房型</RouterLink></li>
+          <li><RouterLink to="/rooms">房型</RouterLink></li>
           <li aria-current="page">{{ room.name }}</li>
         </ol>
       </nav>

@@ -84,7 +84,7 @@ async function handleSubmit() {
 
     <div v-else-if="!room || booking.error || !isGuestsValid" class="booking__status">
       <p>預訂資料不完整，請重新選擇房型與日期。</p>
-      <RouterLink to="/#rooms">回到房型列表</RouterLink>
+      <RouterLink to="/rooms">回到房型列表</RouterLink>
     </div>
 
     <template v-else>

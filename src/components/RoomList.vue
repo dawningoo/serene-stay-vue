@@ -21,6 +21,9 @@ onMounted(async () => {
       <ul class="rooms__list">
         <RoomCard v-for="room in rooms" :key="room.id" :room="room" />
       </ul>
+      <div class="rooms__more">
+        <RouterLink class="rooms__cta" to="/rooms">查看全部房型</RouterLink>
+      </div>
     </div>
   </section>
 </template>
@@ -56,6 +59,27 @@ onMounted(async () => {
 
     @include up(lg) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__more {
+    text-align: center;
+    margin-top: var(--space-32);
+  }
+
+  &__cta {
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-full);
+    transition:
+      color 300ms ease,
+      background-color 300ms ease;
+    display: inline-block;
+    padding: var(--space-8) var(--space-32);
+
+    &:hover {
+      color: var(--color-text-light);
+      background-color: var(--color-primary);
     }
   }
 }

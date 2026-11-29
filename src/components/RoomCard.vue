@@ -13,11 +13,10 @@ defineProps({
       <div class="room-card__booking">
         <span>NT ${{ room.price.toLocaleString() }} 起</span>
         <RouterLink
+          class="room-card__booking-link"
           :to="{ name: 'room-detail', params: { id: room.id } }"
-          :aria-label="`預訂${room.name}`"
+          >選擇</RouterLink
         >
-          <img class="room-card__booking-icon" src="@/assets/images/icons/arrow-right.svg" alt="" />
-        </RouterLink>
       </div>
     </div>
   </li>
@@ -59,9 +58,17 @@ defineProps({
     font-weight: var(--font-weight-bold);
   }
 
-  &__booking-icon {
-    width: 32px;
-    height: 32px;
+  &__booking-link {
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    padding: var(--space-8) var(--space-16);
+    border-radius: var(--radius-8);
+
+    &:hover {
+      color: var(--color-text-light);
+      background-color: var(--color-primary);
+    }
   }
 }
 </style>
