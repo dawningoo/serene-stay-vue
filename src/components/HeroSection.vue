@@ -14,7 +14,10 @@
 <style scoped lang="scss">
 .hero {
   height: 480px;
-  background-image: url('@/assets/images/hero.webp');
+  // 左側加深色漸層讓白色文字更加清楚
+  background-image:
+    linear-gradient(90deg, rgb(0 0 0 /50%), rgb(0 0 0 / 10%) 30%, transparent 75%),
+    url('@/assets/images/hero.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
