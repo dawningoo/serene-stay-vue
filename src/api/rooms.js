@@ -31,9 +31,9 @@ const fallbackRooms = mockRooms.map((room) => ({
   price: room.price,
   name: room.name,
   unit: '晚',
-  maxGuests: 2,
-  size: 0,
-  bed: '',
+  maxGuests: room.maxGuests,
+  size: room.size,
+  bed: room.bed,
 }))
 
 export async function getRooms() {
