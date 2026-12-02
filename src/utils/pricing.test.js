@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, calculateBooking } from './pricing'
+import { addDays, calculateBooking, isValidDateString } from './pricing'
 
 describe('addDays', () => {
   it('addDays 可以跨月、跨年', () => {
@@ -8,16 +8,75 @@ describe('addDays', () => {
   })
 })
 
+describe('isValidDateString', () => {
+  it('日期合法', () => {
+    expect(isValidDateString('2026-01-01')).toBe(true)
+  })
+
+  it('日期閏年', () => {
+    expect(isValidDateString('2028-02-29')).toBe(true)
+  })
+
+  it('日期非閏年', () => {
+    expect(isValidDateString('2026-02-29')).toBe(false)
+  })
+
+  it('無此日期', () => {
+    expect(isValidDateString('2026-02-30')).toBe(false)
+  })
+
+  it('月份錯誤', () => {
+    expect(isValidDateString('2026-13-01')).toBe(false)
+  })
+
+  it('月日位數錯誤', () => {
+    expect(isValidDateString('2026-1-1')).toBe(false)
+  })
+
+  it('非日期', () => {
+    expect(isValidDateString('xyz')).toBe(false)
+  })
+
+  it('空字串', () => {
+    expect(isValidDateString('')).toBe(false)
+  })
+})
+
 describe('calculateBooking', () => {
   const basePrice = 2800
 
-  it('入住日格式錯誤', () => {
-    const result = calculateBooking({ checkIn: 'abc', checkOut: '2026-11-24', basePrice })
+  it('無此日期', () => {
+    const result = calculateBooking({ checkIn: '2026-02-30', checkOut: '2026-03-01', basePrice })
     expect(result).toMatchObject({ nights: 0, total: 0, error: 'INVALID_DATE' })
   })
 
-  it('退房日格式錯誤', () => {
-    const result = calculateBooking({ checkIn: '2026-11-01', checkOut: 'abc', basePrice })
+  it('入住日期早於當日', () => {
+    const result = calculateBooking({
+      checkIn: '2026-02-28',
+      checkOut: '2026-03-02',
+      today: '2026-03-01',
+      basePrice,
+    })
+    expect(result).toMatchObject({ nights: 0, total: 0, error: 'PAST_DATE' })
+  })
+
+  it('入住日期等於當日', () => {
+    const result = calculateBooking({
+      checkIn: '2026-03-01',
+      checkOut: '2026-03-02',
+      today: '2026-03-01',
+      basePrice,
+    })
+    expect(result).toMatchObject({ nights: 1, total: 2800, error: null })
+  })
+
+  it('入住日期格式錯誤', () => {
+    const result = calculateBooking({ checkIn: 'xyz', checkOut: '2026-11-24', basePrice })
+    expect(result).toMatchObject({ nights: 0, total: 0, error: 'INVALID_DATE' })
+  })
+
+  it('退房日期格式錯誤', () => {
+    const result = calculateBooking({ checkIn: '2026-11-01', checkOut: 'xyz', basePrice })
     expect(result).toMatchObject({ nights: 0, total: 0, error: 'INVALID_DATE' })
   })
 

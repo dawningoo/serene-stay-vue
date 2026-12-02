@@ -14,14 +14,29 @@ export function addDays(dateString, days) {
   return date.toISOString().slice(0, 10)
 }
 
-export function calculateBooking({ checkIn, checkOut, basePrice }) {
+// 檢查是不是真的存在的 'YYYY-MM-DD'（例如 2026-02-30 會被擋下）
+export function isValidDateString(dateString) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+    return false
+  }
+
+  const date = new Date(dateString)
+  if (Number.isNaN(date.getTime())) {
+    return false
+  }
+  return date.toISOString().slice(0, 10) === dateString
+}
+
+export function calculateBooking({ checkIn, checkOut, basePrice, today }) {
   if (!checkIn || !checkOut) return { ...EMPTY, error: 'MISSING_DATE' }
+
+  if (!isValidDateString(checkIn) || !isValidDateString(checkOut))
+    return { ...EMPTY, error: 'INVALID_DATE' }
 
   const start = new Date(checkIn)
   const end = new Date(checkOut)
-  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()))
-    return { ...EMPTY, error: 'INVALID_DATE' }
   if (end <= start) return { ...EMPTY, error: 'INVALID_RANGE' }
+  if (today && checkIn < today) return { ...EMPTY, error: 'PAST_DATE' }
 
   let nights = 0
   let weekendNights = 0

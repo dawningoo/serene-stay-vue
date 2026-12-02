@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { calculateBooking } from '@/utils/pricing'
+import { calculateBooking, getToday } from '@/utils/pricing'
 import { clearCart, addToCart, createOrder } from '@/api/orders'
 import { useRoom } from '@/composables/useRoom'
 
@@ -28,6 +28,7 @@ const booking = computed(() =>
     checkIn: checkIn.value,
     checkOut: checkOut.value,
     basePrice: room.value?.price ?? 0,
+    today: getToday(),
   }),
 )
 
