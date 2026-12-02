@@ -83,7 +83,10 @@ async function handleSubmit() {
   <div class="container booking">
     <p v-if="isLoading" class="booking__status" role="status">載入中…</p>
 
-    <div v-else-if="!room || booking.error || !isGuestsValid" class="booking__status">
+    <div
+      v-else-if="!room || room.isFallback || booking.error || !isGuestsValid"
+      class="booking__status"
+    >
       <p>預訂資料不完整，請重新選擇房型與日期。</p>
       <RouterLink to="/rooms">回到房型列表</RouterLink>
     </div>

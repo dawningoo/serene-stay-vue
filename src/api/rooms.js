@@ -18,6 +18,7 @@ function normalize(product) {
     maxGuests: product.maxGuests,
     size: product.size,
     bed: product.bed,
+    isFallback: false,
   }
 }
 
@@ -34,6 +35,8 @@ const fallbackRooms = mockRooms.map((room) => ({
   maxGuests: room.maxGuests,
   size: room.size,
   bed: room.bed,
+  // 本地備援資料只供瀏覽，無法預訂
+  isFallback: true,
 }))
 
 export async function getRooms() {

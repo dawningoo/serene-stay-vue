@@ -53,7 +53,9 @@ const errorMessage = computed(() => {
   }
   return ''
 })
-const canSubmit = computed(() => booking.value.error === null && !errorMessage.value)
+const canSubmit = computed(
+  () => booking.value.error === null && !errorMessage.value && !room.value?.isFallback,
+)
 
 // 入住日改到比退房日還晚時，清掉退房日，避免留著不合理的組合
 watch(checkIn, (value) => {
@@ -147,7 +149,12 @@ function handleSubmit() {
               </select>
             </div>
 
-            <p v-if="errorMessage" class="room-detail__error" role="alert">{{ errorMessage }}</p>
+            <p v-if="room.isFallback" class="room-detail__error" role="alert">
+              目前無法連線到預訂系統，暫時只能瀏覽房型，請稍後再試。
+            </p>
+            <p v-else-if="errorMessage" class="room-detail__error" role="alert">
+              {{ errorMessage }}
+            </p>
 
             <div v-else-if="booking.nights" class="room-detail__summary" aria-live="polite">
               <p class="room-detail__summary-row">
